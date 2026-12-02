@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Source2HTML</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<pre>
+<span class="preprocess_dir">#include</span> <span class="header_file">&lt;stdio.h&gt;</span>
+<span class="preprocess_dir">#include</span> <span class="header_file">&lt;string.h&gt;</span>
+
+<span class="preprocess_dir">#define</span> <span class="identifier">MAX</span> <span class="numeric_constant">50</span>
+
+<span class="comment">// Calculate the average of array elements</span>
+<span class="reserved_key1">float</span> <span class="identifier">calculate_average</span><span class="symbol">(</span><span class="reserved_key1">int</span> <span class="identifier">arr</span><span class="symbol">[</span><span class="symbol">]</span><span class="symbol">,</span> <span class="reserved_key1">int</span> <span class="identifier">size</span><span class="symbol">)</span>
+<span class="symbol">{</span>
+    <span class="reserved_key1">int</span> <span class="identifier">sum</span> <span class="operator">=</span> <span class="numeric_constant">0</span><span class="symbol">;</span>
+    <span class="reserved_key1">int</span> <span class="identifier">i</span><span class="symbol">;</span>
+
+    <span class="reserved_key1">for</span> <span class="symbol">(</span><span class="identifier">i</span> <span class="operator">=</span> <span class="numeric_constant">0</span><span class="symbol">;</span> <span class="identifier">i</span> <span class="operator"><</span> <span class="identifier">size</span><span class="symbol">;</span> <span class="identifier">i</span><span class="operator">+</span><span class="operator">+</span><span class="symbol">)</span>
+    <span class="symbol">{</span>
+        <span class="identifier">sum</span> <span class="operator">+=</span> <span class="identifier">arr</span><span class="symbol">[</span><span class="identifier">i</span><span class="symbol">]</span><span class="symbol">;</span>
+    <span class="symbol">}</span>
+
+    <span class="reserved_key1">return</span> <span class="symbol">(</span><span class="reserved_key1">float</span><span class="symbol">)</span><span class="identifier">sum</span> <span class="operator">/</span> <span class="identifier">size</span><span class="symbol">;</span>
+<span class="symbol">}</span>
+
+<span class="comment">/*
+ * Find the largest element
+ * in the given array.
+ */</span>
+<span class="reserved_key1">int</span> <span class="identifier">find_max</span><span class="symbol">(</span><span class="reserved_key1">int</span> <span class="identifier">arr</span><span class="symbol">[</span><span class="symbol">]</span><span class="symbol">,</span> <span class="reserved_key1">int</span> <span class="identifier">size</span><span class="symbol">)</span>
+<span class="symbol">{</span>
+    <span class="reserved_key1">int</span> <span class="identifier">max</span> <span class="operator">=</span> <span class="identifier">arr</span><span class="symbol">[</span><span class="numeric_constant">0</span><span class="symbol">]</span><span class="symbol">;</span>
+    <span class="reserved_key1">int</span> <span class="identifier">i</span><span class="symbol">;</span>
+
+    <span class="reserved_key1">for</span> <span class="symbol">(</span><span class="identifier">i</span> <span class="operator">=</span> <span class="numeric_constant">1</span><span class="symbol">;</span> <span class="identifier">i</span> <span class="operator"><</span> <span class="identifier">size</span><span class="symbol">;</span> <span class="identifier">i</span><span class="operator">+</span><span class="operator">+</span><span class="symbol">)</span>
+    <span class="symbol">{</span>
+        <span class="reserved_key1">if</span> <span class="symbol">(</span><span class="identifier">arr</span><span class="symbol">[</span><span class="identifier">i</span><span class="symbol">]</span> <span class="operator">></span> <span class="identifier">max</span><span class="symbol">)</span>
+        <span class="symbol">{</span>
+            <span class="identifier">max</span> <span class="operator">=</span> <span class="identifier">arr</span><span class="symbol">[</span><span class="identifier">i</span><span class="symbol">]</span><span class="symbol">;</span>
+        <span class="symbol">}</span>
+    <span class="symbol">}</span>
+
+    <span class="reserved_key1">return</span> <span class="identifier">max</span><span class="symbol">;</span>
+<span class="symbol">}</span>
+
+<span class="reserved_key1">int</span> <span class="identifier">main</span><span class="symbol">(</span><span class="reserved_key1">void</span><span class="symbol">)</span>
+<span class="symbol">{</span>
+    <span class="reserved_key1">int</span> <span class="identifier">numbers</span><span class="symbol">[</span><span class="identifier">MAX</span><span class="symbol">]</span> <span class="operator">=</span> <span class="symbol">{</span><span class="numeric_constant">10</span><span class="symbol">,</span> <span class="numeric_constant">25</span><span class="symbol">,</span> <span class="numeric_constant">15</span><span class="symbol">,</span> <span class="numeric_constant">40</span><span class="symbol">,</span> <span class="numeric_constant">35</span><span class="symbol">}</span><span class="symbol">;</span>
+    <span class="reserved_key1">int</span> <span class="identifier">size</span> <span class="operator">=</span> <span class="numeric_constant">5</span><span class="symbol">;</span>
+    <span class="reserved_key1">int</span> <span class="identifier">max</span><span class="symbol">;</span>
+    <span class="reserved_key1">float</span> <span class="identifier">average</span><span class="symbol">;</span>
+
+    <span class="reserved_key1">char</span> <span class="identifier">grade</span> <span class="operator">=</span> <span class="ascii_char">'A'</span><span class="symbol">;</span>
+    <span class="reserved_key1">char</span> <span class="identifier">name</span><span class="symbol">[</span><span class="numeric_constant">30</span><span class="symbol">]</span> <span class="operator">=</span> <span class="string">"Swathi"</span><span class="symbol">;</span>
+
+    <span class="identifier">printf</span><span class="symbol">(</span><span class="string">"Student Name: %s\n"</span><span class="symbol">,</span> <span class="identifier">name</span><span class="symbol">)</span><span class="symbol">;</span>
+    <span class="identifier">printf</span><span class="symbol">(</span><span class="string">"Grade: %c\n"</span><span class="symbol">,</span> <span class="identifier">grade</span><span class="symbol">)</span><span class="symbol">;</span>
+
+    <span class="identifier">max</span> <span class="operator">=</span> <span class="identifier">find_max</span><span class="symbol">(</span><span class="identifier">numbers</span><span class="symbol">,</span> <span class="identifier">size</span><span class="symbol">)</span><span class="symbol">;</span>
+    <span class="identifier">average</span> <span class="operator">=</span> <span class="identifier">calculate_average</span><span class="symbol">(</span><span class="identifier">numbers</span><span class="symbol">,</span> <span class="identifier">size</span><span class="symbol">)</span><span class="symbol">;</span>
+
+    <span class="identifier">printf</span><span class="symbol">(</span><span class="string">"Maximum = %d\n"</span><span class="symbol">,</span> <span class="identifier">max</span><span class="symbol">)</span><span class="symbol">;</span>
+    <span class="identifier">printf</span><span class="symbol">(</span><span class="string">"Average = %.2f\n"</span><span class="symbol">,</span> <span class="identifier">average</span><span class="symbol">)</span><span class="symbol">;</span>
+
+    <span class="reserved_key1">if</span> <span class="symbol">(</span><span class="identifier">max</span> <span class="operator">>=</span> <span class="numeric_constant">40</span> <span class="operator">&&</span> <span class="identifier">average</span> <span class="operator">></span> <span class="numeric_constant">20.0</span><span class="symbol">)</span>
+    <span class="symbol">{</span>
+        <span class="identifier">printf</span><span class="symbol">(</span><span class="string">"Good performance!\n"</span><span class="symbol">)</span><span class="symbol">;</span>
+    <span class="symbol">}</span>
+    <span class="reserved_key1">else</span>
+    <span class="symbol">{</span>
+        <span class="identifier">printf</span><span class="symbol">(</span><span class="string">"Need improvement.\n"</span><span class="symbol">)</span><span class="symbol">;</span>
+    <span class="symbol">}</span>
+
+    <span class="comment">// Operator testing</span>
+    <span class="reserved_key1">int</span> <span class="identifier">a</span> <span class="operator">=</span> <span class="numeric_constant">10</span><span class="symbol">;</span>
+    <span class="reserved_key1">int</span> <span class="identifier">b</span> <span class="operator">=</span> <span class="numeric_constant">20</span><span class="symbol">;</span>
+    <span class="reserved_key1">int</span> <span class="identifier">result</span><span class="symbol">;</span>
+
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">+</span> <span class="identifier">b</span><span class="symbol">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">b</span> <span class="operator">-</span> <span class="identifier">a</span><span class="symbol">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">*</span> <span class="identifier">b</span><span class="symbol">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">b</span> <span class="operator">/</span> <span class="identifier">a</span><span class="symbol">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">b</span> <span class="operator">%</span> <span class="identifier">a</span><span class="symbol">;</span>
+
+    <span class="identifier">a</span> <span class="operator">+=</span> <span class="numeric_constant">5</span><span class="symbol">;</span>
+    <span class="identifier">b</span> <span class="operator">-=</span> <span class="numeric_constant">5</span><span class="symbol">;</span>
+
+    <span class="reserved_key1">if</span> <span class="symbol">(</span><span class="identifier">a</span> <span class="operator">==</span> <span class="identifier">b</span><span class="symbol">)</span>
+        <span class="identifier">printf</span><span class="symbol">(</span><span class="string">"Equal\n"</span><span class="symbol">)</span><span class="symbol">;</span>
+
+    <span class="reserved_key1">if</span> <span class="symbol">(</span><span class="identifier">a</span> <span class="operator">!=</span> <span class="identifier">b</span><span class="symbol">)</span>
+        <span class="identifier">printf</span><span class="symbol">(</span><span class="string">"Not equal\n"</span><span class="symbol">)</span><span class="symbol">;</span>
+
+    <span class="reserved_key1">if</span> <span class="symbol">(</span><span class="identifier">a</span> <span class="operator"><</span> <span class="identifier">b</span><span class="symbol">)</span>
+        <span class="identifier">printf</span><span class="symbol">(</span><span class="string">"a is smaller\n"</span><span class="symbol">)</span><span class="symbol">;</span>
+
+    <span class="reserved_key1">if</span> <span class="symbol">(</span><span class="identifier">a</span> <span class="operator">></span> <span class="identifier">b</span><span class="symbol">)</span>
+        <span class="identifier">printf</span><span class="symbol">(</span><span class="string">"a is greater\n"</span><span class="symbol">)</span><span class="symbol">;</span>
+
+    <span class="comment">/* Special numeric constants */</span>
+    <span class="reserved_key1">int</span> <span class="identifier">decimal</span> <span class="operator">=</span> <span class="numeric_constant">1234</span><span class="symbol">;</span>
+    <span class="reserved_key1">int</span> <span class="identifier">hexadecimal</span> <span class="operator">=</span> <span class="numeric_constant">0</span><span class="identifier">x2A</span><span class="symbol">;</span>
+    <span class="reserved_key1">int</span> <span class="identifier">octal</span> <span class="operator">=</span> <span class="numeric_constant">0755</span><span class="symbol">;</span>
+    <span class="reserved_key1">float</span> <span class="identifier">value</span> <span class="operator">=</span> <span class="numeric_constant">12.345</span><span class="symbol">;</span>
+
+    <span class="identifier">printf</span><span class="symbol">(</span><span class="string">"Decimal: %d\n"</span><span class="symbol">,</span> <span class="identifier">decimal</span><span class="symbol">)</span><span class="symbol">;</span>
+    <span class="identifier">printf</span><span class="symbol">(</span><span class="string">"Hexadecimal: %x\n"</span><span class="symbol">,</span> <span class="identifier">hexadecimal</span><span class="symbol">)</span><span class="symbol">;</span>
+    <span class="identifier">printf</span><span class="symbol">(</span><span class="string">"Octal: %o\n"</span><span class="symbol">,</span> <span class="identifier">octal</span><span class="symbol">)</span><span class="symbol">;</span>
+    <span class="identifier">printf</span><span class="symbol">(</span><span class="string">"Float: %.3f\n"</span><span class="symbol">,</span> <span class="identifier">value</span><span class="symbol">)</span><span class="symbol">;</span>
+
+    <span class="reserved_key1">return</span> <span class="numeric_constant">0</span><span class="symbol">;</span>
+<span class="symbol">}</span></pre>
+</body>
+</html>
